@@ -258,8 +258,6 @@ legend { margin-bottom: 6px; }
 .scale-card [data-level="fitness"] { --band-color: #72A77B; }
 .scale-card [data-level="average"] { --band-color: #D8AB50; }
 .scale-card [data-level="high"] { --band-color: #CE7B71; }
-.scale-note { margin-top: 12px; color: var(--muted); font-size: .875rem; }
-.scale-note a { white-space: nowrap; }
 
 .measurement-layout { display: grid; gap: 16px; margin-top: 15px; }
 .measurement-layout figure {
