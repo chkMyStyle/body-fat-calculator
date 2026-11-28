@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>СОСТАВ. Калькулятор процента жира</title>
   <link rel="icon" type="image/svg+xml" href="./brand.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
@@ -109,6 +109,44 @@
         </div>
       </section>
     </div>
+
+    <section id="body-fat-scale" class="card scale-card" aria-labelledby="scale-title">
+      <h2 id="scale-title">Шкала процента жира</h2>
+
+      <div class="scale-row" id="scale-male">
+        <div class="scale-row-heading"><h3 id="scale-male-title">Мужчины</h3></div>
+        <ul class="scale-bands" aria-labelledby="scale-male-title">
+          <li data-level="below" data-max="1" aria-label="Ниже диапазонов ACE, менее 2%">&lt;2%</li>
+          <li data-level="essential" data-max="5" aria-label="Необходимый жир, 2–5%">2–5%</li>
+          <li data-level="athletic" data-max="13" aria-label="Атлетический уровень, 6–13%">6–13%</li>
+          <li data-level="fitness" data-max="17" aria-label="Фитнес, 14–17%">14–17%</li>
+          <li data-level="average" data-max="24" aria-label="Средний уровень, 18–24%">18–24%</li>
+          <li data-level="high" data-max="100" aria-label="Высокий уровень, от 25%">25%+</li>
+        </ul>
+      </div>
+
+      <div class="scale-row" id="scale-female">
+        <div class="scale-row-heading"><h3 id="scale-female-title">Женщины</h3></div>
+        <ul class="scale-bands" aria-labelledby="scale-female-title">
+          <li data-level="below" data-max="9" aria-label="Ниже диапазонов ACE, менее 10%">&lt;10%</li>
+          <li data-level="essential" data-max="13" aria-label="Необходимый жир, 10–13%">10–13%</li>
+          <li data-level="athletic" data-max="20" aria-label="Атлетический уровень, 14–20%">14–20%</li>
+          <li data-level="fitness" data-max="24" aria-label="Фитнес, 21–24%">21–24%</li>
+          <li data-level="average" data-max="31" aria-label="Средний уровень, 25–31%">25–31%</li>
+          <li data-level="high" data-max="100" aria-label="Высокий уровень, от 32%">32%+</li>
+        </ul>
+      </div>
+
+      <ul class="scale-legend" aria-label="Обозначения на шкале">
+        <li data-level="below" id="scale-label-below">Ниже диапазонов ACE</li>
+        <li data-level="essential" id="scale-label-essential">Необходимый жир</li>
+        <li data-level="athletic" id="scale-label-athletic">Атлетический уровень</li>
+        <li data-level="fitness" id="scale-label-fitness">Фитнес</li>
+        <li data-level="average" id="scale-label-average">Средний уровень</li>
+        <li data-level="high" id="scale-label-high">Высокий уровень</li>
+      </ul>
+      <p class="scale-note">Стрелка отмечает округлённый результат. Диапазоны служат ориентиром для взрослых. <a href="https://www.acefitness.org/fitness-certifications/ace-answers/exam-preparation-blog/3815/anthropometric-measurements-when-to-use-this-assessment/">Источник ACE</a></p>
+    </section>
 
     <section id="measurements" class="card measurements" aria-labelledby="measurement-title">
       <h2 id="measurement-title">Как правильно выполнить измерения</h2>

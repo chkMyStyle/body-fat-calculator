@@ -12,6 +12,11 @@ const ringPortion = document.querySelector('#ring-portion');
 const empty = document.querySelector('#result-empty');
 const note = document.querySelector('#result-note');
 const announcement = document.querySelector('#result-announcement');
+const scaleMarker = document.createElement('span');
+scaleMarker.className = 'scale-marker';
+scaleMarker.setAttribute('aria-hidden', 'true');
+const scaleValue = document.createElement('p');
+scaleValue.className = 'scale-value';
 
 const integer = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -40,18 +45,39 @@ function resetResult() {
   empty.textContent = 'Параметры изменились. Рассчитайте результат снова.';
   empty.hidden = false;
   note.hidden = true;
+  scaleMarker.remove();
+  scaleValue.remove();
   announcement.textContent = empty.textContent;
 }
 
-function showResult(result) {
+function showScaleResult(sex, roundedBodyFat) {
+  const row = document.getElementById(`scale-${sex}`);
+  const bands = Array.from(row.querySelectorAll('[data-max]'));
+  const index = bands.findIndex((band) => roundedBodyFat <= Number(band.dataset.max));
+  const band = bands[index];
+  const min = index === 0 ? 0 : Number(bands[index - 1].dataset.max) + 1;
+  const max = Number(band.dataset.max);
+  const position = (roundedBodyFat - min + 0.5) / (max - min + 1) * 100;
+  scaleMarker.style.setProperty('--marker-position', `${position}%`);
+  band.append(scaleMarker);
+
+  const label = document.getElementById(`scale-label-${band.dataset.level}`).textContent;
+  scaleValue.textContent = `${percentage.textContent} · ${label}`;
+  row.querySelector('.scale-row-heading').append(scaleValue);
+  return label;
+}
+
+function showResult(result, sex) {
+  const roundedBodyFat = Math.round(result.bodyFat);
   resultCard.setAttribute('data-ready', '');
-  percentage.textContent = `≈ ${integer.format(result.bodyFat)}%`;
+  percentage.textContent = `≈ ${integer.format(roundedBodyFat)}%`;
   fatMass.textContent = `${decimal.format(result.fatMass)} кг`;
   leanMass.textContent = `${decimal.format(result.leanMass)} кг`;
   ringPortion.setAttribute('stroke-dasharray', `${result.bodyFat} ${100 - result.bodyFat}`);
   empty.hidden = true;
   note.hidden = false;
-  announcement.textContent = `Процент жира ${percentage.textContent}. Жировая масса ${fatMass.textContent}. Безжировая масса ${leanMass.textContent}.`;
+  const scaleLabel = showScaleResult(sex, roundedBodyFat);
+  announcement.textContent = `Процент жира ${percentage.textContent}. Диапазон шкалы — ${scaleLabel}. Жировая масса ${fatMass.textContent}. Безжировая масса ${leanMass.textContent}.`;
 
   if (window.matchMedia('(max-width: 719px)').matches) {
     resultTitle.focus({ preventScroll: true });
@@ -86,9 +112,10 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
+  const sex = form.elements.sex.value;
   let result;
   try {
-    result = calculateBodyFat(form.elements.sex.value, ...values);
+    result = calculateBodyFat(sex, ...values);
   } catch (error) {
     resetResult();
     formError.textContent = error.message === 'body-fat-range'
@@ -97,5 +124,5 @@ form.addEventListener('submit', (event) => {
     formError.hidden = false;
     return;
   }
-  showResult(result);
+  showResult(result, sex);
 });

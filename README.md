@@ -1,6 +1,6 @@
 # СОСТАВ. Калькулятор процента жира
 
-Версия v0.1.0. Бесплатный инструмент SAFONOV FIT, который оценивает процент жира, жировую и безжировую массу по полу, весу и обхвату живота на уровне пупка. Расчёт выполняется в браузере. Введённые значения не сохраняются и не отправляются по сети.
+Версия v0.1.0. Бесплатный инструмент SAFONOV FIT, который оценивает процент жира, жировую и безжировую массу по полу, весу и обхвату живота на уровне пупка. Под результатом показаны справочные шкалы для мужчин и женщин. Стрелка отмечает округлённый процент на шкале выбранного пола. Расчёт выполняется в браузере. Введённые значения не сохраняются и не отправляются по сети.
 
 ## Локальный запуск
 
@@ -50,6 +50,7 @@ npx --yes http-server . -a 127.0.0.1 -p 4173 -c-1
 
 - Taylor K. M., Castellani M. P., Bartlett P. M., Oliver T. E., McClung H. L. (2024). *Development and cross-validation of a circumference-based predictive equation to estimate body fat in an active population*. При разработке модели состав тела сравнивали с измерениями DXA. [PubMed](https://pubmed.ncbi.nlm.nih.gov/38646612/) · [Полный текст](https://pmc.ncbi.nlm.nih.gov/articles/PMC11026907/)
 - Коэффициенты Taylor–McClung в фунтах и дюймах также приведены в разделе Methods статьи *Science behind policy: implementing a modern circumference-based body fat equation with a physical fitness threshold is associated with lower musculoskeletal injury risk*. [Полный текст](https://pmc.ncbi.nlm.nih.gov/articles/PMC11999870/)
+- Справочные диапазоны шкал взяты из таблицы 8-5 Американского совета по физическим упражнениям. [Публикация ACE](https://www.acefitness.org/fitness-certifications/ace-answers/exam-preparation-blog/3815/anthropometric-measurements-when-to-use-this-assessment/)
 
 ## Ограничения метода
 

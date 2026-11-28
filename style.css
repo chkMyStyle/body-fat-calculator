@@ -73,7 +73,7 @@ h3 { font-size: 1rem; }
 
 .workspace { display: grid; gap: 12px; align-items: start; }
 .card { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
-.form-card, .measurements { padding: 16px; }
+.form-card, .scale-card, .measurements { padding: 16px; }
 .form-card h2 { margin-bottom: 16px; }
 fieldset { min-inline-size: 0; border: 0; padding: 0; }
 legend, .field label { padding: 0; font-weight: 700; line-height: 1.3; }
@@ -182,7 +182,68 @@ legend { margin-bottom: 6px; }
 .mass dd { margin-top: 4px; font-size: 1.375rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .result-note { margin-top: 13px; color: var(--muted); font-size: .875rem; }
 
-.measurements, .information { margin-top: 12px; }
+.scale-card, .measurements, .information { margin-top: 12px; }
+.scale-row { margin-top: 16px; }
+.scale-row-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.scale-value { font-size: .875rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.scale-bands, .scale-legend { margin: 0; padding: 0; list-style: none; }
+.scale-bands {
+  display: grid;
+  grid-template-columns: .8fr repeat(4, minmax(0, 1.08fr)) .88fr;
+  margin-top: 12px;
+}
+.scale-bands li {
+  position: relative;
+  color: var(--muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.scale-bands li:has(.scale-marker) { color: var(--ink); font-weight: 750; }
+.scale-bands li::before {
+  content: "";
+  display: block;
+  height: 17px;
+  margin-bottom: 4px;
+  background: var(--band-color);
+}
+.scale-bands li:first-child::before { border-radius: 6px 0 0 6px; }
+.scale-bands li:last-child::before { border-radius: 0 6px 6px 0; }
+.scale-marker {
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: var(--marker-position);
+  transform: translateX(-50%);
+  border-top: 11px solid var(--ink);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+.scale-legend {
+  display: grid;
+  gap: 6px 14px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.scale-legend li { display: flex; align-items: baseline; gap: 7px; font-size: .875rem; }
+.scale-legend li::before {
+  content: "";
+  flex: 0 0 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--band-color);
+}
+.scale-card [data-level="below"] { --band-color: #C5CBD1; }
+.scale-card [data-level="essential"] { --band-color: #7E96B5; }
+.scale-card [data-level="athletic"] { --band-color: #71A7A5; }
+.scale-card [data-level="fitness"] { --band-color: #72A77B; }
+.scale-card [data-level="average"] { --band-color: #D8AB50; }
+.scale-card [data-level="high"] { --band-color: #CE7B71; }
+.scale-note { margin-top: 12px; color: var(--muted); font-size: .875rem; }
+.scale-note a { white-space: nowrap; }
+
 .measurement-layout { display: grid; gap: 16px; margin-top: 15px; }
 .measurement-layout figure {
   display: grid;
@@ -211,11 +272,17 @@ legend { margin-bottom: 6px; }
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (min-width: 420px) {
+  .scale-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (min-width: 520px) {
   .creator { grid-template-columns: auto repeat(2, 44px); gap: 8px; }
   .creator-name { grid-column: auto; font-size: 1.25rem; }
   .brand { font-size: 1.5rem; }
   .brand img { width: 42px; height: 42px; }
+  .scale-bands { grid-template-columns: .7fr 1fr 1.1fr 1fr 1.2fr 1.55fr; }
+  .scale-bands li { font-size: .8125rem; }
   .measurement-layout { grid-template-columns: minmax(190px, .65fr) minmax(0, 1fr); align-items: center; }
 }
 
@@ -225,10 +292,11 @@ legend { margin-bottom: 6px; }
   .creator-name { padding-left: 20px; margin-right: 6px; border-left: 1px solid #A9B0B8; }
   .intro { padding-block: 34px 23px; }
   .workspace { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 16px; }
-  .form-card, .measurements, .result-body { padding: 22px; }
+  .form-card, .scale-card, .measurements, .result-body { padding: 22px; }
   .fields { gap: 16px; }
   .result-header { padding: 14px 22px; }
-  .measurements, .information { margin-top: 16px; }
+  .scale-card, .measurements, .information { margin-top: 16px; }
+  .scale-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .measurement-layout { grid-template-columns: minmax(220px, .57fr) minmax(0, 1fr); gap: 24px; }
   .information { padding-inline: 22px; }
 }
