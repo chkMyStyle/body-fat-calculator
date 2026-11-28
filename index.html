@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F2F4">
+  <meta name="description" content="Оцените процент жира, жировую и безжировую массу по весу и обхвату живота.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>СОСТАВ. Калькулятор процента жира</title>
+  <link rel="icon" type="image/svg+xml" href="./brand.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <img src="./brand.svg" width="42" height="42" alt="">
+        <span>СОСТАВ<span class="brand-dot">.</span></span>
+      </div>
+      <nav class="creator" aria-label="SAFONOV FIT в социальных сетях">
+        <span class="creator-name">safonov.fit</span>
+        <a class="social-link" href="https://www.instagram.com/safonov.fit/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (откроется в новой вкладке)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://www.youtube.com/@safonov_fit" target="_blank" rel="noopener noreferrer" aria-label="YouTube (откроется в новой вкладке)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="4" width="22" height="16" rx="5" fill="#D51D20"/>
+            <path d="m10 8.5 6 3.5-6 3.5z" fill="#FFF"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Калькулятор процента жира</h1>
+      <p>Оцени состав своего тела с помощью весов и сантиметровой ленты</p>
+    </div>
+    <noscript><p class="error">Включите JavaScript, чтобы воспользоваться калькулятором.</p></noscript>
+    <div class="workspace">
+      <form id="calculator" class="card form-card" autocomplete="off" novalidate aria-labelledby="form-title">
+        <h2 id="form-title">Ваши параметры</h2>
+        <fieldset>
+          <legend>Пол для формулы</legend>
+          <div class="segments">
+            <label><input class="sr-only" type="radio" name="sex" value="male" checked><span>Мужчина</span></label>
+            <label><input class="sr-only" type="radio" name="sex" value="female"><span>Женщина</span></label>
+          </div>
+        </fieldset>
+
+        <div class="fields">
+          <div class="field">
+            <label for="weight">Вес тела, кг</label>
+            <input id="weight" name="weight" type="text" inputmode="decimal" placeholder="Например, 75" aria-describedby="weight-error" required>
+            <p id="weight-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="abdomen">Обхват живота, см</label>
+            <input id="abdomen" name="abdomen" type="text" inputmode="decimal" placeholder="Например, 93" aria-describedby="abdomen-hint abdomen-error" required>
+            <p id="abdomen-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="tip" id="abdomen-hint">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 3.5 20.5 16.5a1.4 1.4 0 0 1 0 2L18.5 20.5a1.4 1.4 0 0 1-2 0L3.5 7.5a1.4 1.4 0 0 1 0-2l2-2a1.4 1.4 0 0 1 2 0Z"/>
+            <path d="m8 8 2-2m1 5 2-2m1 5 2-2m1 5 2-2"/>
+          </svg>
+          <div>Измерьте обхват живота на уровне пупка. <a href="#measurements">Как измерить</a></div>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button class="primary" type="submit">Рассчитать</button>
+      </form>
+
+      <section id="result" class="card result-card" aria-labelledby="result-title">
+        <div class="result-header">
+          <h2 id="result-title" tabindex="-1">Состав тела</h2>
+        </div>
+        <div class="result-body">
+          <div class="chart">
+            <svg class="ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="ring-track" cx="80" cy="80" r="71"/>
+              <circle id="ring-portion" class="ring-portion" cx="80" cy="80" r="71" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 80 80)"/>
+            </svg>
+            <div class="chart-value">
+              <strong id="body-fat">—</strong>
+              <span>Процент жира</span>
+            </div>
+          </div>
+          <dl class="mass-grid">
+            <div class="mass">
+              <dt><span class="mass-dot fat-dot" aria-hidden="true"></span>Жировая масса</dt>
+              <dd id="fat-mass">—</dd>
+            </div>
+            <div class="mass">
+              <dt><span class="mass-dot lean-dot" aria-hidden="true"></span>Безжировая масса</dt>
+              <dd id="lean-mass">—</dd>
+            </div>
+          </dl>
+          <p id="result-empty" class="result-note">Заполните поля, чтобы увидеть результат.</p>
+          <p id="result-note" class="result-note" hidden>Результат является приблизительной оценкой общего процента жира в организме. Калькулятор не измеряет подкожный или висцеральный жир отдельно. Индивидуальное расхождение с инструментальными методами может составлять несколько процентных пунктов и более.</p>
+          <p id="result-announcement" class="sr-only" role="status" aria-atomic="true"></p>
+        </div>
+      </section>
+    </div>
+
+    <section id="measurements" class="card measurements" aria-labelledby="measurement-title">
+      <h2 id="measurement-title">Как правильно выполнить измерения</h2>
+      <div class="measurement-layout">
+        <figure>
+          <img src="./measurement.svg" width="240" height="218" alt="На схеме сантиметровая лента проходит горизонтально вокруг живота через пупок.">
+          <figcaption>Линия измерения на уровне пупка</figcaption>
+        </figure>
+        <div class="measurement-copy">
+          <h3>Обхват живота</h3>
+          <ol>
+            <li>Встаньте прямо и расслабьте живот.</li>
+            <li>Расположите сантиметровую ленту горизонтально на уровне пупка.</li>
+            <li>Выполните обычный выдох.</li>
+            <li>Не втягивайте живот и не сдавливайте кожу лентой.</li>
+            <li>Выполните три измерения и используйте среднее значение.</li>
+          </ol>
+          <h3>Масса тела</h3>
+          <p>Для отслеживания динамики взвешивайтесь утром, после посещения туалета, до приёма пищи и в одинаковых условиях.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="card information">
+      <details>
+        <summary>Как работает калькулятор</summary>
+        <div class="detail-body">
+          <p>Калькулятор переводит килограммы в фунты и сантиметры в дюймы, а затем оценивает процент жира по формуле для выбранного пола. Жировая масса — это доля жира от массы тела, безжировая масса — оставшаяся часть. Промежуточные значения используются без округления.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Научное обоснование</summary>
+        <div class="detail-body">
+          <p>Калькулятор использует антропометрическую формулу Taylor–McClung, опубликованную в 2024 году. Метод оценивает общий процент жира в организме на основании массы тела, обхвата живота и пола. При разработке формулы использовались данные физически активной популяции и результаты двухэнергетической рентгеновской абсорбциометрии (DXA).</p>
+          <p lang="en"><cite>Development and cross-validation of a circumference-based predictive equation to estimate body fat in an active population</cite> (2024).</p>
+          <ul class="source-links">
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/38646612/">Запись в PubMed</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11026907/">Полный текст исследования</a></li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Ограничения метода</summary>
+        <div class="detail-body">
+          <ul>
+            <li>Калькулятор предназначен для взрослых.</li>
+            <li>Формула разработана на физически активной популяции.</li>
+            <li>Точность может отличаться у людей с различным телосложением.</li>
+            <li>Метод не предназначен для детей и беременных женщин.</li>
+            <li>Результат не является медицинским диагнозом.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+
+</body>
+</html>
