@@ -58,11 +58,12 @@ function showScaleResult(sex, roundedBodyFat) {
   const min = index === 0 ? 0 : Number(bands[index - 1].dataset.max) + 1;
   const max = Number(band.dataset.max);
   const position = (roundedBodyFat - min + 0.5) / (max - min + 1) * 100;
+  scaleMarker.dataset.value = percentage.textContent;
   scaleMarker.style.setProperty('--marker-position', `${position}%`);
   band.append(scaleMarker);
 
   const label = document.getElementById(`scale-label-${band.dataset.level}`).textContent;
-  scaleValue.textContent = `${percentage.textContent} · ${label}`;
+  scaleValue.textContent = label;
   row.querySelector('.scale-row-heading').append(scaleValue);
   return label;
 }
