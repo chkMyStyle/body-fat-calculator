@@ -86,6 +86,23 @@ function showResult(result, sex) {
   }
 }
 
+function openCalculatorFromLegacyLink() {
+  if (window.location.hash !== '#measurements') return;
+
+  const { pathname, search } = window.location;
+  window.history.replaceState(window.history.state, '', pathname + search);
+  window.scrollTo(0, 0);
+}
+
+openCalculatorFromLegacyLink();
+window.addEventListener('hashchange', openCalculatorFromLegacyLink);
+
+document.querySelector('#measurement-help').addEventListener('click', () => {
+  const heading = document.querySelector('#measurement-title');
+  heading.focus({ preventScroll: true });
+  heading.closest('section').scrollIntoView({ block: 'start' });
+});
+
 form.addEventListener('input', ({ target }) => {
   if (measurements.includes(target)) setFieldError(target);
   formError.hidden = true;

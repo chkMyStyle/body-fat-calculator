@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>СОСТАВ. Калькулятор процента жира</title>
   <link rel="icon" type="image/svg+xml" href="./brand.svg">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./app.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -72,7 +72,7 @@
             <path d="M7.5 3.5 20.5 16.5a1.4 1.4 0 0 1 0 2L18.5 20.5a1.4 1.4 0 0 1-2 0L3.5 7.5a1.4 1.4 0 0 1 0-2l2-2a1.4 1.4 0 0 1 2 0Z"/>
             <path d="m8 8 2-2m1 5 2-2m1 5 2-2m1 5 2-2"/>
           </svg>
-          <div>Измерьте обхват живота на уровне пупка. <a href="#measurements">Как измерить</a></div>
+          <div>Измерьте обхват живота на уровне пупка. <button id="measurement-help" type="button">Как измерить</button></div>
         </div>
         <p id="form-error" class="error" role="alert" hidden></p>
         <button class="primary" type="submit">Рассчитать</button>
@@ -147,8 +147,8 @@
       </ul>
     </section>
 
-    <section id="measurements" class="card measurements" aria-labelledby="measurement-title">
-      <h2 id="measurement-title">Как правильно выполнить измерения</h2>
+    <section class="card measurements" aria-labelledby="measurement-title">
+      <h2 id="measurement-title" tabindex="-1">Как правильно выполнить измерения</h2>
       <div class="measurement-layout">
         <figure>
           <img src="./measurement.svg" width="240" height="218" alt="На схеме сантиметровая лента проходит горизонтально вокруг живота через пупок.">

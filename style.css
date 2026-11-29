@@ -127,7 +127,16 @@ legend { margin-bottom: 6px; }
   font-size: .875rem;
 }
 .tip svg { flex: none; color: var(--muted); }
-.tip a { display: inline-block; font-weight: 650; }
+.tip button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.tip button:hover { text-decoration-thickness: 2px; }
 .error { margin-top: 12px; padding: 8px 10px; color: var(--error); background: #FFF6F2; border: 1px solid #EAB7A4; border-radius: 8px; }
 .primary {
   width: 100%;
