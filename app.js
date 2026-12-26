@@ -144,3 +144,28 @@ form.addEventListener('submit', (event) => {
   }
   showResult(result, sex);
 });
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  const workers = navigator.serviceWorker;
+  const button = document.getElementById("applyUpdate");
+  const version = document.querySelector('meta[name="app-version"]').content;
+  const askVersion = () => workers.controller?.postMessage("get-version");
+
+  workers.addEventListener("message", event => {
+    if (event.source === workers.controller && event.data?.type === "app-version") {
+      button.hidden = event.data.version === version;
+    }
+  });
+  button.onclick = () => location.replace(new URL("./", location.href));
+  workers.addEventListener("controllerchange", askVersion);
+  workers.register("./sw.js", { updateViaCache: "none" }).then(registration => {
+    askVersion();
+    const check = () => {
+      if (navigator.onLine) registration.update().catch(() => {});
+    };
+    check();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    window.addEventListener("pageshow", event => { if (event.persisted) check(); });
+    window.addEventListener("online", check);
+  }).catch(() => {});
+}
