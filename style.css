@@ -51,11 +51,12 @@ a:hover { text-decoration-thickness: 2px; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 1.23rem; font-weight: 850; letter-spacing: -.045em; }
 .brand img { width: 36px; height: 36px; }
 .brand-dot { color: #C44917; }
-.creator { display: grid; grid-template-columns: repeat(2, 44px); gap: 3px 4px; align-items: center; }
-.creator-name { grid-column: 1 / -1; font-weight: 800; letter-spacing: -.025em; text-align: right; }
+.creator { display: flex; gap: 5px; align-items: center; }
+.creator-name { font-weight: 800; letter-spacing: -.025em; white-space: nowrap; }
 .social-link {
   display: grid;
   place-items: center;
+  flex: none;
   width: 44px;
   height: 44px;
   color: var(--ink);
@@ -301,8 +302,8 @@ legend { margin-bottom: 6px; }
 }
 
 @media (min-width: 520px) {
-  .creator { grid-template-columns: auto repeat(2, 44px); gap: 8px; }
-  .creator-name { grid-column: auto; font-size: 1.25rem; }
+  .creator { gap: 8px; }
+  .creator-name { font-size: 1.25rem; }
   .brand { font-size: 1.5rem; }
   .brand img { width: 42px; height: 42px; }
   .scale-bands { grid-template-columns: .7fr 1fr 1.1fr 1fr 1.2fr 1.55fr; }

@@ -1,4 +1,4 @@
-const version = "2026.12.25.2";
+const version = "2026.12.25.3";
 const scope = self.registration.scope;
 const cachePrefix = "body-fat-calculator-static-";
 const cacheName = cachePrefix + version;
