@@ -1,10 +1,10 @@
-const version = "2026.12.25.3";
+const version = "2026.12.25.4";
 const scope = self.registration.scope;
 const cachePrefix = "body-fat-calculator-static-";
 const cacheName = cachePrefix + version;
 const home = new URL("./", scope).href;
 const index = new URL("./index.html", scope).href;
-const assets = ["./","style.css","site.webmanifest","apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","calculator.js","app.js","brand.svg","measurement.svg"];
+const assets = ["tools-menu.css","tools-menu.js","./","style.css","site.webmanifest","apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","calculator.js","app.js","brand.svg","measurement.svg"];
 const urls = new Set(assets.map(file => new URL(file, scope).href));
 
 self.addEventListener("install", event => {
